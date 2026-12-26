@@ -1,8 +1,14 @@
-# ECOS-DM-001 — Révision 5.4
+# Résumé non intégral — ECOS-DM-001, révision 5.4
+
+> **Avertissement :** ce fichier est un résumé de reconstruction, pas le
+> document maître ECOS-DM-001 intégral. Il ne remplace ni une archive officielle
+> ni les sources jointes. Les sources originales n'ont pas été retrouvées dans
+> le dépôt ni dans les branches de récupération examinées ; leur présence dans
+> d'autres emplacements n'a pas été vérifiée.
 
 ## Statut
 
-Référentiel maître révisé. Cette reconstruction conserve les réserves documentaires :
+Résumé documentaire de travail uniquement. Cette reconstruction conserve les réserves documentaires :
 
 - aucune modification PostgreSQL ou migration n'est effectuée ;
 - aucune autorisation institutionnelle n'est présumée ;
