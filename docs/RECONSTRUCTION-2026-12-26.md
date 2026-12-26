@@ -9,6 +9,7 @@ supprimé : la demande de suppression a reçu HTTP 403.
 
 Commit du socle initial : `59db9b9`.
 Commit de nettoyage TypeScript : `44aea52aab98d7ef99012b11736aa2946d3e7c13`.
+Commit de la garde initiale : `fc7a637a31e8d11c20747df80cc285d23b403b11`.
 
 Ce compte rendu documente ce qui a été exécuté ici. Il ne certifie ni les
 décisions institutionnelles ni les pièces historiques.
@@ -24,6 +25,15 @@ présentes :
 | `copilot/vscode-mpvfj8hm-mctq` | `761821d425001af1c8e6939e4a1359006bd678a8` | Ancien projet Flutter, dossiers `lib`, `android`, `ios`, `web` |
 | `fix/security-improvements` | `7be4278d83fd3d48c647ce0ec2cc7652146bfe13` | Ancien projet Flutter et améliorations sécurité |
 | `trae/solo-agent-JsHC1p` | `fe4ef1b7c136dd1dc249b9115e00f0625217c0c7` | Ancien projet Flutter |
+
+Description détaillée des deux branches Copilot : elles contiennent
+principalement l'ancien monorepo Flutter, ainsi qu'un sous-répertoire
+`ecclesiastes/` portant des documents techniques secondaires sur le système de
+rapports. Les deux autres branches contiennent aussi l'application Flutter,
+avec des variantes de vues, de services, d'authentification et de sécurité.
+
+Ces références ne sont pas fusionnées automatiquement. Elles restent des
+archives de récupération locale à examiner avant toute réutilisation de code.
 
 Les branches ont été récupérées en lecture seule dans des références locales
 `refs/remotes/recovery/*`. Elles permettent de retrouver une partie du code et
@@ -60,13 +70,44 @@ rapports M1–M3, Lot 2 et D-18 n'ont pas été fournis comme fichiers récupér
 dans les branches examinées. Leur absence de ce dépôt ne prouve pas qu'aucune
 autre sauvegarde existe.
 
+## Vérifications manuelles requises
+
+Ces éléments ne sont pas contrôlables avec les droits actuels de l'intégration :
+
+- **GitHub Settings → Webhooks** : vérifier les webhooks actifs.
+- **GitHub Settings → Secrets and variables → Actions** : vérifier les secrets,
+  sans les lire ou les exporter.
+- **GitHub Settings → Security → Code security and analysis** : vérifier Secret
+  Scanning, sa portée et son activation.
+- **Branches protégées et règles Git** : vérifier si `main` ou les branches
+  historiques doivent rester protégées.
+- **Collaborateurs et équipes** : vérifier les droits après la reconstruction.
+
+Les résultats manuels doivent être consignés comme preuve, avec date et auteur,
+sans recopier de valeur secrète dans ce dépôt.
+
+## Recommandations
+
+1. Conserver les références de récupération jusqu'à validation complète de la
+   reconstruction.
+2. Restaurer ECOS-DM-001/002/CREATE-001 et les rapports historiques depuis toute
+   sauvegarde locale, externe ou institutionnelle disponible.
+3. Toute pièce restaurée doit être placée sous `docs/archive/` avec son SHA-256
+   déclaré ou vérifié. Aucun résumé ne doit être présenté comme archive intégrale.
+4. Ne réutiliser du code des branches Flutter qu'après inventaire, revue et
+   conversion explicite de ses besoins vers le monorepo cible.
+5. Ajouter toute décision institutionnelle uniquement à partir d'une pièce
+   originale identifiable.
+6. Ajouter les tests API, domaine et identité avant d'activer PostgreSQL.
+
 ## Vérifications techniques exécutées
 
 Au socle initial, `npm install`, `npm run build`, `npm run typecheck`, les
 routes `/api/health` et `/api/dashboard`, et le serveur Web ont été vérifiés.
 Après ajout de la garde de configuration :
 
-- `npm test` : 4 tests PASS, 0 échec ;
+- `npm test` : 8 tests PASS au total — 1 test du domaine partagé et 7 tests
+  API/configuration — 0 échec ;
 - `npm run build` : PASS sur les trois workspaces ;
 - `npm run typecheck` : PASS sur les trois workspaces ;
 - démarrage de l'API compilée avec `NODE_ENV=production` et mode mémoire :

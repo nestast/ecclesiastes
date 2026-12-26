@@ -29,3 +29,11 @@ confirmés. Ils ne sont ni reproduits ni interprétés par le code.
 
 Cette table décrit une correspondance partielle du socle ; elle ne certifie
 pas l'implémentation fonctionnelle des exigences.
+
+## Garde-fous fail-closed ajoutés au domaine
+
+Le package `@ecclesiaste/shared-domain` expose désormais les cinq politiques
+historiquement nommées comme non configurées, avec l'état `UNCONFIGURED` figé.
+Un test vérifie que cet état ne peut pas être considéré comme approuvé au
+démarrage ou par la simple présence du code. Ces constantes ne remplacent pas
+une décision institutionnelle originale.

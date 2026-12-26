@@ -23,6 +23,8 @@ export interface AppUser {
   status: "active" | "inactive";
 }
 
+export * from "./policies.js";
+
 export const institutionLevels = [
   "Internationale",
   "Territoriale",

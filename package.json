@@ -9,6 +9,6 @@
     "dev": "npm run dev --workspace @ecclesiaste/web & npm run dev --workspace @ecclesiaste/api",
     "build": "npm run build --workspace @ecclesiaste/shared-domain && npm run build --workspace @ecclesiaste/api && npm run build --workspace @ecclesiaste/web",
     "typecheck": "npm run typecheck --workspace @ecclesiaste/shared-domain && npm run typecheck --workspace @ecclesiaste/api && npm run typecheck --workspace @ecclesiaste/web",
-    "test": "npm run test --workspace @ecclesiaste/api"
+    "test": "npm run test --workspace @ecclesiaste/shared-domain && npm run test --workspace @ecclesiaste/api"
   }
 }
