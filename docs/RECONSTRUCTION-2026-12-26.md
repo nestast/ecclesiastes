@@ -153,6 +153,24 @@ désactivé pour le dépôt. Aucun outil dédié au scan des fichiers modifiés 
 disponible dans cette session ; aucune vérification n'est donc présentée comme
 un scan secret complet.
 
+## Conclusion sur la perte documentaire
+
+État documenté : **partiel, avec conclusion globale non acquise**.
+
+- Non retrouvé dans le dépôt `main` ni dans les quatre branches de récupération :
+  ECOS-DM-001 intégral, ECOS-DM-002, ECOS-DM-CREATE-001 et les rapports
+  historiques nommés ;
+- Non vérifié : disques externes, OneDrive/cloud, autres dépôts, archives ZIP
+  ou tarballs, espaces institutionnels ;
+- Conclusion globale : NON CONFIRMÉE tant que ces emplacements externes n'ont
+  pas été inspectés ;
+- Si une copie originale est retrouvée : la placer sous `docs/archive/`,
+  enregistrer sa provenance, sa date et son SHA-256 vérifié, puis mettre à jour
+  cette conclusion ;
+- Si aucune copie n'est retrouvée après vérification : documenter la perte comme
+  confirmée pour tous les emplacements examinés et ne jamais assimiler un résumé
+  ou un échange à une archive officielle.
+
 ## Vérifications manuelles requises
 
 Un administrateur habilité doit encore examiner GitHub Settings → Webhooks,

@@ -35,6 +35,34 @@ L'absence d'une ligne de configuration doit être interprétée comme
 modification du schéma, une décision institutionnelle et une autorisation
 distincte avant toute migration ou persistance.
 
+## Implémentation exacte dans le schéma Prisma
+
+- Chemin : `apps/api/prisma/schema.prisma`
+- Enum des clés : `InstitutionalPolicyKey`
+- Enum du statut : `InstitutionalPolicyStatus`
+- Valeur autorisée du statut actuel : uniquement `UNCONFIGURED`
+- Modèle : `InstitutionalPolicy`
+- Champ discriminant : `key`
+- Contrainte : `key @unique`
+- Défaut : `status @default(UNCONFIGURED)`
+
+Le modèle est documentaire tant qu'aucune migration n'a été autorisée et
+appliquée. Aucun script Prisma ne doit être exécuté sur une base distante pour
+créer ou modifier ce modèle.
+
+## Utilisation dans le code
+
+- Déclarations : `packages/shared-domain/src/policies.ts`
+- Objet gelé : `failClosedPolicies`
+- Garde partagée : `isFailClosed()`
+- Test : `packages/shared-domain/src/policies.test.ts`
+- Endpoint d'identité : `apps/api/src/app.ts`, avec le refus
+  `IDENTITY_REVIEW_POLICY_UNCONFIGURED`
+
+À ce jour, les autres trois politiques ne sont pas reliées à des endpoints
+métier complets. Leur présence dans le domaine et le schéma constitue une
+convention de refus, pas une implémentation complète des workflows concernés.
+
 Le mot « fail-closed » dans le nom des clés ne doit pas être interprété comme
 une protection exhaustive de toutes les routes. Chaque nouveau endpoint ou
 workflow doit appeler une vérification explicite et avoir des tests positifs
