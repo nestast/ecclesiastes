@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum IdentityReviewStatus {
+  UNVERIFIED
+  PENDING_REVIEW
+  VERIFIED
+  REJECTED
+}
+
+enum MemberStatus {
+  ACTIVE
+  INACTIVE
+  ARCHIVED
+}
+
+model Person {
+  id                   String              @id @default(cuid())
+  displayName          String
+  identityReviewStatus IdentityReviewStatus @default(UNVERIFIED)
+  members              Member[]
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+}
+
+model Member {
+  id        String       @id @default(cuid())
+  personId  String
+  person    Person       @relation(fields: [personId], references: [id])
+  entityId  String
+  entity    Entity       @relation(fields: [entityId], references: [id])
+  status    MemberStatus @default(ACTIVE)
+  appUser   AppUser?
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+}
+
+model AppUser {
+  id        String  @id @default(cuid())
+  memberId  String? @unique
+  member    Member? @relation(fields: [memberId], references: [id])
+  status    String  @default("ACTIVE")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Entity {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  name      String
+  level     String
+  parentId  String?
+  parent    Entity?  @relation("EntityHierarchy", fields: [parentId], references: [id])
+  children  Entity[] @relation("EntityHierarchy")
+  members   Member[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
