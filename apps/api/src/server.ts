@@ -1,8 +1,7 @@
 import express, { type Express, type NextFunction, type Request, type Response } from "express";
+import { loadConfig } from "./config.js";
 
-export type PersistenceMode = "memory" | "prisma-selected";
-
-export function createApp(persistenceMode: PersistenceMode = "memory"): Express {
+export function createApp(persistenceMode: "memory" = "memory"): Express {
   const app = express();
   app.disable("x-powered-by");
   app.use(express.json({ limit: "1mb" }));
@@ -50,12 +49,10 @@ export function createApp(persistenceMode: PersistenceMode = "memory"): Express 
   return app;
 }
 
-const persistenceMode = process.env.PERSISTENCE_MODE === "prisma-selected"
-  ? "prisma-selected"
-  : "memory";
-
-const port = Number(process.env.API_PORT ?? 3001);
-const app = createApp(persistenceMode);
-app.listen(port, () => {
-  console.log(`Ecclésiaste API listening on http://localhost:${port} (${persistenceMode})`);
+const config = loadConfig(process.env);
+const app = createApp(config.persistenceMode);
+app.listen(config.port, () => {
+  console.log(
+    `Ecclésiaste API listening on http://localhost:${config.port} (${config.persistenceMode}, ${config.environment})`
+  );
 });
